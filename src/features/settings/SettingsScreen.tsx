@@ -248,7 +248,7 @@ export function SettingsScreen() {
       {/* Tentang */}
       <Section title="Tentang">
         <Text style={{ color: tokens.textTertiary, fontSize: textScale.caption }}>
-          Campus Companion · local-first · data tersimpan di perangkat ini.
+          Studia · local-first · data tersimpan di perangkat ini.
         </Text>
       </Section>
     </ScrollView>

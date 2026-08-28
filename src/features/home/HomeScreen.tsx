@@ -1,16 +1,18 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../theme/useTheme';
 import { Screen } from '../../components/layout/Screen';
 import { Section } from '../../components/layout/Section';
 import { StatRow } from '../../components/ui/StatRow';
+import { AppButton } from '../../components/ui/AppButton';
 import { SevenDayBars } from '../../components/charts/SevenDayBars';
 import { CourseDot } from '../../components/ui/CourseDot';
 import { PriorityLabel } from '../../components/ui/PriorityLabel';
 import { IconButton } from '../../components/ui/ListItem';
 import { useHomeData } from './useHomeData';
 import { formatLongDate, formatTimeRange, relativeDueLabel, toLocalDateString } from '../../utils/dates';
+import { formatSemesterLabel } from '../../utils/semesterLabel';
 import { formatNumber } from '../../utils/numbers';
 import { spacing, textScale } from '../../theme/tokens';
 
@@ -23,7 +25,7 @@ export function HomeScreen() {
     return <Screen title="Home"><View /></Screen>;
   }
 
-  const semesterLabel = data.semesterName ?? '—';
+  const semesterLabel = formatSemesterLabel(data.semesterName);
   const today = toLocalDateString();
 
   return (
@@ -155,30 +157,27 @@ export function HomeScreen() {
 
       {/* Quick actions */}
       <View style={styles.quickActions}>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push('/planner/task/new')}
-          style={[styles.quickAction, { backgroundColor: tokens.surface, borderColor: tokens.border }]}
-        >
-          <Ionicons name="add" size={18} color={tokens.accent} />
-          <Text style={[styles.quickLabel, { color: tokens.textPrimary }]}>Tambah tugas</Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push('/courses/new')}
-          style={[styles.quickAction, { backgroundColor: tokens.surface, borderColor: tokens.border }]}
-        >
-          <Ionicons name="add" size={18} color={tokens.accent} />
-          <Text style={[styles.quickLabel, { color: tokens.textPrimary }]}>Tambah matkul</Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
+        <AppButton
+          label="Fokus"
+          icon={<Ionicons name="play" size={16} color={tokens.onAccent} />}
           onPress={() => router.push('/(tabs)/focus')}
-          style={[styles.quickActionFocus, { backgroundColor: tokens.accent }]}
-        >
-          <Ionicons name="play" size={16} color={tokens.onAccent} />
-          <Text style={[styles.quickLabel, { color: tokens.onAccent }]}>Fokus</Text>
-        </Pressable>
+        />
+        <View style={styles.quickRow}>
+          <AppButton
+            label="Tambah tugas"
+            variant="secondary"
+            icon={<Ionicons name="add" size={18} color={tokens.accent} />}
+            onPress={() => router.push('/planner/task/new')}
+            style={styles.quickHalf}
+          />
+          <AppButton
+            label="Tambah matkul"
+            variant="secondary"
+            icon={<Ionicons name="add" size={18} color={tokens.accent} />}
+            onPress={() => router.push('/courses/new')}
+            style={styles.quickHalf}
+          />
+        </View>
       </View>
     </Screen>
   );
@@ -201,25 +200,7 @@ const styles = StyleSheet.create({
   rowTitle: { fontSize: textScale.bodyStrong, fontWeight: '500' },
   rowSub: { fontSize: textScale.caption },
   emptyLine: { fontSize: textScale.body, paddingVertical: 2 },
-  quickActions: { flexDirection: 'row', gap: spacing.sm },
-  quickAction: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    minHeight: 46,
-    borderRadius: 10,
-    borderWidth: 1,
-  },
-  quickActionFocus: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    minHeight: 46,
-    borderRadius: 10,
-  },
-  quickLabel: { fontSize: textScale.body, fontWeight: '600' },
+  quickActions: { gap: spacing.sm },
+  quickRow: { flexDirection: 'row', gap: spacing.sm },
+  quickHalf: { flex: 1 },
 });

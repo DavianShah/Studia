@@ -467,7 +467,7 @@ P1 export envelope:
 {
   "schemaVersion": 1,
   "exportedAt": "2026-08-28T12:00:00.000Z",
-  "app": "campus-companion",
+  "app": "studia",
   "data": {
     "settings": [],
     "semesters": [],

@@ -1,4 +1,4 @@
-# Campus Companion Spec Pack
+# Studia Spec Pack
 
 This ZIP is a build specification for a small local-first student companion app intended for an orientation/faculty socialization project.
 
@@ -77,8 +77,8 @@ After every phase, run relevant tests and report task IDs completed.
 Create the app using the current Expo SDK 57 default template:
 
 ```bash
-npx create-expo-app@latest campus-companion --template default@sdk-57
-cd campus-companion
+npx create-expo-app@latest studia --template default@sdk-57
+cd studia
 npx expo install expo-sqlite
 ```
 

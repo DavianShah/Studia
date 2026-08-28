@@ -1,6 +1,6 @@
-# Campus Companion — Product Requirements Document
+# Studia — Product Requirements Document
 
-Working title: Campus Companion
+Working title: Studia
 Platform: Android + iOS
 Implementation target: Expo / React Native / TypeScript
 Storage model: local-first, on-device SQLite only

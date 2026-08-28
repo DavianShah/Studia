@@ -81,6 +81,9 @@ export function AppButton({
         <View style={styles.content}>
           {icon}
           <Text
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.85}
             style={[
               styles.label,
               { color: isDisabled ? tokens.textTertiary : labelColor },
@@ -104,6 +107,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   pressed: { opacity: 0.82 },
-  content: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  label: { fontSize: textScale.bodyStrong, fontWeight: '600' },
+  content: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    flexShrink: 1,
+    minWidth: 0,
+  },
+  label: {
+    fontSize: textScale.bodyStrong,
+    fontWeight: '600',
+    flexShrink: 1,
+    textAlign: 'center',
+  },
 });

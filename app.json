@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Campus Companion",
-    "slug": "campus-companion",
+    "name": "Studia",
+    "slug": "studia",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "campuscompanion",
+    "scheme": "studia",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#F6F7F8",
     "ios": {
